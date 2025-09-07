@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WatchParty — Sala</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">WatchParty</div>
+
+      <div class="join">
+        <input id="roomIdInput" placeholder="ID de sala (ej: sala-1)">
+        <input id="nameInput" placeholder="Tu nombre">
+        <button id="joinBtn">Unirse</button>
+      </div>
+
+      <div class="users">
+        <h4>Participantes</h4>
+        <ul id="usersList"></ul>
+      </div>
+
+      <div class="chat">
+        <h4>Chat</h4>
+        <div id="chatBox" class="chat-box"></div>
+        <div class="chat-send">
+          <input id="chatInput" placeholder="Escribe...">
+          <button id="chatSend">Enviar</button>
+        </div>
+      </div>
+
+      <div class="set-media">
+        <h4>Compartir enlace</h4>
+        <input id="mediaUrl" placeholder="URL de YouTube / Vimeo / MP4">
+        <select id="mediaType">
+          <option value="auto">Detectar automáticamente</option>
+          <option value="youtube">YouTube</option>
+          <option value="vimeo">Vimeo</option>
+          <option value="mp4">MP4</option>
+          <option value="iframe">Iframe</option>
+        </select>
+        <button id="setMediaBtn">Cargar</button>
+      </div>
+
+      <div class="note">Límite 8 usuarios por sala</div>
+    </aside>
+
+    <main class="main">
+      <div class="player-area">
+        <div id="playerContainer" class="player-container">
+          <!-- video or iframe will be injected here -->
+          <div id="placeholder" class="placeholder">Ningún medio cargado</div>
+        </div>
+
+        <div class="controls">
+          <button id="playBtn">Play</button>
+          <button id="pauseBtn">Pause</button>
+          <input id="seekInput" type="range" min="0" max="100" value="0">
+          <span id="timeLabel">0:00</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
